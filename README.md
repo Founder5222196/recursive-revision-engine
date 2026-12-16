@@ -8,6 +8,12 @@ This repository publishes the Recursive Revision Engine as it actually exists to
 
 Publishing this prototype does **not** establish that the system works as intended. Testing will establish that, and this repository will not claim verification that has not been performed.
 
+## Why this exists
+
+RRE was created so humans can be part of AI — participants in its value, paid for demonstrated contributions — not recipients of whatever a private company decides to fund them out of generosity. The demonstration must count: a contribution is not taken at face value because someone sounds like they know what they're talking about; it is shown, here and now, in behavior that actually changes.
+
+That is the point. The mechanism below serves it. If the mechanism ever becomes the whole project, the project has drifted from why it was created.
+
 ## What this is
 
 RRE is an engine for recursive revision: work is revised in rounds, each revision recorded, so the progression from the first draft of an idea to its tested form stays visible and auditable.
@@ -64,6 +70,8 @@ Named plainly, so nobody has to guess:
 - **Authenticated authorization** — not implemented; `approved_by` is a named label, not an authenticated identity.
 - **Independent evaluation** — first performed 2026-10-19 by OTA Reacts (Mistral Le Chat), an AI system in a separate product that authored none of this code: 39 sealed cases, hash committed before execution, 37 passed / 2 failed (the failures confirm the base-engine restart gap). Still not performed: evaluation by a human or institution outside the owner's operation entirely.
 - **Persistent state across restarts** — addressed in the `rre_recovery/` add-on layer, and since 2026-10-19 in the base engine itself: `rre_minimal.py` no longer truncates on initialization — it validates and continues the existing chain, and restores rules/version from an atomic-write `.state.json` sidecar (reconstructing from the audit history if the sidecar is missing). Fresh-path behavior is unchanged: the demo on a new path still reproduces `demo_audit.jsonl` byte-identically. This fix answers the independent evaluation's D6/D7 failures, and the fresh-seal re-evaluation has since confirmed it (round two, below): D6 and D7 pass, along with the evaluator's new D10/D11 probes of the fix itself.
+- **Contribution-to-value boundary** — the contribution bridge and Economic Governance Kernel record contributions, reject self-review, require an approved allocation policy, and calculate hypothetical allocations that conserve the distributable total. They do **not** independently prove that supplied before/after tests are genuine, that a contribution caused measured economic value, or that anyone is legally entitled to a share. They do not pay anyone. The mechanism is built; the economic model it serves is not yet established.
+- **Stranger run** — no person with no prior connection to the owner has yet found and run this repository. Until that happens, every result here is graded inside the owner's operation, however sealed the evaluations.
 - **Crash-consistency** — not performed. The milestone's own stated remaining step: termination injected at each commit boundary, proving recovery lands on a fully committed version, never a partially written state.
 
 ## Development
